@@ -1,0 +1,23 @@
+{
+  "name": "The Terror Dev Bible",
+  "short_name": "Dev Bible",
+  "description": "A no-fail custom software studio operating system by Terror Bot Labs.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#130d09",
+  "theme_color": "#130d09",
+  "icons": [
+    {
+      "src": "./assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/covers/front.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

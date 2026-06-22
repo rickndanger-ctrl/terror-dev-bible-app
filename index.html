@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>The Terror Dev Bible</title>
+    <meta name="theme-color" content="#130d09" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Terror Dev Bible" />
+    <meta
+      name="description"
+      content="A no-fail custom software studio operating system by Terror Bot Labs."
+    />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./assets/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./assets/covers/front.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="reading-progress-track" aria-hidden="true">
+      <div id="readingProgress" class="reading-progress-bar"></div>
+    </div>
+
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Book navigation">
+        <div class="brand-lockup">
+          <span class="brand-mark">TBL</span>
+          <div>
+            <p class="eyebrow">Terror Bot Labs</p>
+            <h1>The Terror Dev Bible</h1>
+          </div>
+        </div>
+
+        <div class="progress-panel" aria-live="polite">
+          <p class="search-label">Your Progress</p>
+          <p id="progressLabel" class="progress-label">0 of 0 gates passed (0%)</p>
+        </div>
+
+        <label class="search-label" for="searchInput">Search the Bible</label>
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          placeholder="Try: deploy, agent, Stripe..."
+          autocomplete="off"
+        />
+
+        <p id="searchEmpty" class="search-empty is-hidden">No matches. Try a simpler word like deploy, agent, or Stripe.</p>
+
+        <nav id="chapterNav" class="chapter-nav" aria-label="Chapters"></nav>
+
+        <div class="sidebar-footer">
+          <button id="printButton" class="ghost-button" type="button">Print / Save PDF</button>
+          <button id="resetButton" class="ghost-button subtle" type="button">Reset Checks</button>
+        </div>
+      </aside>
+
+      <main class="reader" id="mainContent">
+        <section class="hero-stage" aria-labelledby="bookTitle">
+          <div class="book-scene">
+            <div class="book-cover-shell">
+              <img
+                class="cover-art"
+                src="./assets/covers/front.png"
+                alt="Leather-bound Terror Dev Bible front cover"
+                data-cover-image
+              />
+              <div class="cover-fallback" aria-hidden="true">
+                <span>The</span>
+                <strong>Terror Dev Bible</strong>
+              </div>
+            </div>
+            <div class="book-shadow"></div>
+          </div>
+
+          <div class="hero-copy">
+            <p class="eyebrow">No-Fail Custom Software System</p>
+            <h2 id="bookTitle">The Terror Dev Bible</h2>
+            <p>
+              A step-by-step operating system for building websites, apps, AI tools,
+              designs, payments, launches, and client handoffs with AI agents.
+            </p>
+            <div class="hero-meta">
+              <span>Terror Bot Labs Edition</span>
+              <span>Interactive E-Book</span>
+            </div>
+            <div class="hero-actions">
+              <button class="primary-button" data-start-reading type="button">Start Reading</button>
+              <button class="secondary-button" data-open-section="agent-control" type="button">
+                Open Agent Control
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="title-page parchment-panel" aria-labelledby="titlePageHeading">
+          <p class="eyebrow">Title Page</p>
+          <h2 id="titlePageHeading">The Terror Dev Bible</h2>
+          <p class="title-subline">A No-Fail Custom Software Studio Operating System</p>
+          <p class="title-credit">By Terror Bot Labs</p>
+          <p class="title-edition">Digital E-Book Edition — Open, Click, Paste, Check</p>
+        </section>
+
+        <section class="quick-start parchment-panel" aria-labelledby="quickStartTitle">
+          <div>
+            <p class="eyebrow">Read This First</p>
+            <h2 id="quickStartTitle">The One Rule</h2>
+            <p>
+              Do not guess. Every project moves through the same loop:
+              <strong>open the right app, paste the right prompt, wait for the result,
+              check the result, save the work, then continue.</strong>
+            </p>
+          </div>
+          <div class="safety-card">
+            <span class="safety-number">7</span>
+            <p>No-fail agents run in this order: Scout, Architect, Builder, Tester, Fixer, Launch, Teacher.</p>
+          </div>
+        </section>
+
+        <section id="chapters" class="chapter-section" aria-labelledby="chaptersTitle">
+          <div class="chapter-heading">
+            <p class="eyebrow">Table of Contents</p>
+            <h2 id="chaptersTitle">Ten Chapters To Build Anything</h2>
+            <p>
+              Tap a chapter to read it. Start at Chapter 1 when you are lost. Jump to
+              No-Fail Recipes when you already know the job you need done.
+            </p>
+          </div>
+          <div id="chapterGrid" class="chapter-grid"></div>
+        </section>
+
+        <section id="chapter-reader" class="chapter-section chapter-reader" aria-labelledby="chapterReaderTitle">
+          <div class="chapter-heading">
+            <p class="eyebrow">The Book</p>
+            <h2 id="chapterReaderTitle">Read The Chapters</h2>
+            <p>
+              Each chapter ends with a gate. Do not continue until the gate makes sense
+              and the related checklist passes.
+            </p>
+          </div>
+          <div id="chapterReader" class="chapter-reader-stack"></div>
+        </section>
+
+        <section id="software-matrix" class="chapter-section" aria-labelledby="softwareMatrixTitle">
+          <div class="chapter-heading">
+            <p class="eyebrow">Command Table</p>
+            <h2 id="softwareMatrixTitle">What Software Do I Use?</h2>
+          </div>
+          <div id="softwareGrid" class="software-grid"></div>
+        </section>
+
+        <section id="agent-control" class="chapter-section" aria-labelledby="agentControlTitle">
+          <div class="chapter-heading">
+            <p class="eyebrow">Agent Control System</p>
+            <h2 id="agentControlTitle">The Seven-Agent Build Loop</h2>
+            <p>
+              Use these roles every time. Do not skip Scout. Do not let Builder touch
+              code until Architect has a plan.
+            </p>
+          </div>
+          <div id="agentGrid" class="agent-grid"></div>
+        </section>
+
+        <section id="recipes" class="chapter-section" aria-labelledby="recipesTitle">
+          <div class="chapter-heading">
+            <p class="eyebrow">No-Fail Recipes</p>
+            <h2 id="recipesTitle">Open, Click, Paste, Check</h2>
+            <p>Eleven recipes. Same shape every time. Pick the job, follow every box, pass the gate.</p>
+          </div>
+          <div id="recipeList" class="recipe-list"></div>
+        </section>
+
+        <section id="maps" class="chapter-section" aria-labelledby="mapsTitle">
+          <div class="chapter-heading">
+            <p class="eyebrow">Visual Maps</p>
+            <h2 id="mapsTitle">See The System Before You Touch It</h2>
+            <p>
+              These maps are simple on purpose. If you are confused, follow the boxes
+              from top to bottom and do not skip a checkpoint.
+            </p>
+          </div>
+          <div id="mapGrid" class="map-grid"></div>
+        </section>
+
+        <section id="prompt-library" class="chapter-section" aria-labelledby="promptLibraryTitle">
+          <div class="chapter-heading">
+            <p class="eyebrow">Copy-Paste Library</p>
+            <h2 id="promptLibraryTitle">Master Prompts</h2>
+          </div>
+          <div id="promptGrid" class="prompt-grid"></div>
+        </section>
+
+        <section id="checklists" class="chapter-section" aria-labelledby="checklistsTitle">
+          <div class="chapter-heading">
+            <p class="eyebrow">Pass / Fail Gates</p>
+            <h2 id="checklistsTitle">Do Not Continue Until</h2>
+          </div>
+          <div id="checklistGrid" class="checklist-grid"></div>
+        </section>
+
+        <section id="glossary" class="chapter-section" aria-labelledby="glossaryTitle">
+          <div class="chapter-heading">
+            <p class="eyebrow">Beginner Dictionary</p>
+            <h2 id="glossaryTitle">Glossary</h2>
+            <p>Plain definitions for words that appear throughout the book.</p>
+          </div>
+          <div id="glossaryGrid" class="glossary-grid"></div>
+        </section>
+
+        <section id="media" class="chapter-section" aria-labelledby="mediaTitle">
+          <div class="chapter-heading">
+            <p class="eyebrow">Videos And References</p>
+            <h2 id="mediaTitle">Study Room</h2>
+            <p>
+              Use official docs for truth. Use videos when you need to see the screen.
+              Links open in a new tab.
+            </p>
+          </div>
+          <div id="mediaGrid" class="media-grid"></div>
+        </section>
+
+        <section id="back-cover" class="back-cover-panel" aria-labelledby="backCoverTitle">
+          <img
+            src="./assets/covers/back.png"
+            alt="Leather-bound Terror Dev Bible back cover"
+            data-cover-image
+          />
+          <div>
+            <p class="eyebrow">Final Law</p>
+            <h2 id="backCoverTitle">In The Beginning Was The Code</h2>
+            <p>
+              Save your work. Test your work. Ask the agent to explain the work.
+              Then ship with confidence.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <nav class="mobile-ebook-bar" aria-label="Quick navigation">
+      <button type="button" data-mobile-nav="chapters">Contents</button>
+      <button type="button" data-mobile-nav="chapter-01">Read</button>
+      <button type="button" data-mobile-nav="recipes">Recipes</button>
+      <button type="button" data-mobile-nav="checklists">Gates</button>
+    </nav>
+
+    <template id="recipeTemplate">
+      <article class="recipe-card">
+        <header>
+          <span class="recipe-badge"></span>
+          <div>
+            <p class="eyebrow"></p>
+            <h3></h3>
+          </div>
+        </header>
+        <div class="recipe-steps"></div>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
